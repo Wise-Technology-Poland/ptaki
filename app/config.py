@@ -1,11 +1,27 @@
 from __future__ import annotations
 
+import os
+import sys
 from pathlib import Path
 from pydantic import BaseModel, Field
 
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-DATA_DIR = BASE_DIR / "data"
+IS_FROZEN = getattr(sys, "frozen", False)
+RESOURCE_DIR = Path(getattr(sys, "_MEIPASS", BASE_DIR)) if IS_FROZEN else BASE_DIR
+
+
+def _default_data_dir() -> Path:
+    if not IS_FROZEN:
+        return BASE_DIR / "data"
+
+    appdata = os.getenv("APPDATA")
+    if appdata:
+        return Path(appdata) / "BirdMonitor" / "data"
+    return Path.home() / "AppData" / "Roaming" / "BirdMonitor" / "data"
+
+
+DATA_DIR = _default_data_dir()
 ARCHIVE_DIR = DATA_DIR / "archive"
 LIVE_DIR = DATA_DIR / "live"
 DB_PATH = DATA_DIR / "bird_monitor.db"

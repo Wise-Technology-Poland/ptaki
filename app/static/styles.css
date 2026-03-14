@@ -90,6 +90,57 @@ button {
   min-height: 68px;
 }
 
+.detection-card {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: 14px;
+  margin-top: 14px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.detection-card-empty {
+  background: rgba(255, 255, 255, 0.54);
+}
+
+.detection-photo-wrap {
+  overflow: hidden;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(47, 106, 61, 0.18), rgba(217, 140, 47, 0.18));
+}
+
+.detection-photo {
+  width: 100%;
+  height: 132px;
+  object-fit: cover;
+}
+
+.detection-copy h3 {
+  margin: 0 0 6px;
+}
+
+.detection-label {
+  margin: 0 0 6px;
+  color: var(--accent);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.detection-aliases,
+.detection-story {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.detection-story {
+  margin-top: 8px;
+}
+
 #live-player {
   width: 100%;
   min-height: 320px;
@@ -132,5 +183,13 @@ button {
 
   .grid {
     grid-template-columns: 1fr;
+  }
+
+  .detection-card {
+    grid-template-columns: 1fr;
+  }
+
+  .detection-photo {
+    height: 220px;
   }
 }

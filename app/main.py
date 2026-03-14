@@ -10,7 +10,7 @@ from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
-from .config import BASE_DIR, CameraConfig, LIVE_DIR, ensure_directories
+from .config import BASE_DIR, CameraConfig, DATA_DIR, LIVE_DIR, RESOURCE_DIR, ensure_directories
 from .db import init_db, list_archive
 from .schemas import SettingsPayload, StatusPayload
 from .services.pipeline import AudioPipeline
@@ -19,7 +19,9 @@ from .services.state import AppState
 
 
 if sys.platform.startswith("win"):
-    asyncio.set_event_loop_policy(asyncio.WindowsProactorEventLoopPolicy())
+    # Proactor on Windows tends to raise noisy connection-reset traces with Uvicorn
+    # when the browser closes HLS/static file requests mid-stream.
+    asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
 
 
 ensure_directories()
@@ -40,9 +42,9 @@ async def lifespan(_: FastAPI):
 
 
 app = FastAPI(title="Bird Monitor", lifespan=lifespan)
-app.mount("/static", StaticFiles(directory=BASE_DIR / "app" / "static"), name="static")
-app.mount("/data", StaticFiles(directory=BASE_DIR / "data"), name="data")
-templates = Jinja2Templates(directory=str(BASE_DIR / "app" / "templates"))
+app.mount("/static", StaticFiles(directory=RESOURCE_DIR / "app" / "static"), name="static")
+app.mount("/data", StaticFiles(directory=DATA_DIR), name="data")
+templates = Jinja2Templates(directory=str(RESOURCE_DIR / "app" / "templates"))
 
 
 @app.get("/", response_class=HTMLResponse)
@@ -90,7 +92,10 @@ async def get_archive() -> list[dict]:
 @app.get("/api/live")
 async def get_live_manifest() -> dict:
     manifest = LIVE_DIR / "stream.m3u8"
-    return {"available": manifest.exists(), "url": "/data/live/stream.m3u8"}
+    if not manifest.exists():
+        return {"available": False, "url": None}
+    version = int(manifest.stat().st_mtime)
+    return {"available": True, "url": f"/data/live/stream.m3u8?v={version}"}
 
 
 @app.get("/api/archive/audio/{item_id}")

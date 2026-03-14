@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bird Monitor | Nasłuch, wykrywanie i archiwizacja ptaków</title>
+  <meta
+    name="description"
+    content="Bird Monitor zamienia zwykłą kamerę IP w system do ciągłego nasłuchu ptaków: podgląd live, wykrywanie aktywności, wzmacnianie audio i identyfikacja gatunku offline."
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="#top">
+        <span class="brand-mark">BM</span>
+        <span>Bird Monitor</span>
+      </a>
+      <nav class="site-nav">
+        <a href="#funkcje">Funkcje</a>
+        <a href="#jak-dziala">Jak działa</a>
+        <a href="#dla-kogo">Dla kogo</a>
+        <a class="nav-cta" href="#kontakt">Kontakt</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Monitoring przyrody bez chmury i bez skomplikowanej konfiguracji</p>
+          <h1>Zobacz i usłysz ptaki zanim znikną z kadru.</h1>
+          <p class="hero-text">
+            Bird Monitor podłącza się do kamery IP po RTSP, analizuje dźwięk w czasie rzeczywistym,
+            wykrywa aktywność ptaków, wzmacnia najciekawsze fragmenty i zapisuje je z rozpoznanym gatunkiem.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="mailto:public@wise.technology?subject=Bird%20Monitor%20-%20zapytanie">Napisz do nas</a>
+            <a class="button button-secondary" href="#funkcje">Poznaj funkcje</a>
+          </div>
+          <ul class="hero-points">
+            <li>Działa lokalnie z BirdNET offline</li>
+            <li>Podgląd live HLS i archiwum nagrań</li>
+            <li>Tylko jeden parametr na start: adres RTSP</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual">
+          <article class="stat-card floating-card">
+            <div class="detection-card-media">
+              <img
+                src="https://images.pexels.com/photos/1649382/pexels-photo-1649382.jpeg?auto=compress&cs=tinysrgb&w=800"
+                alt="Bogatka siedząca na gałęzi"
+              >
+            </div>
+            <div class="detection-card-copy">
+              <span class="stat-label">Ostatnie wykrycie w Polsce</span>
+              <strong>Bogatka</strong>
+              <span class="species-meta">Great Tit · <em>Parus major</em></span>
+              <p class="detection-story">
+                Jeden z najczęstszych gości polskich ogrodów i karmników. Szybka, głośna i odważna:
+                często pojawia się pierwsza, gdy przy karmniku albo w koronach drzew zaczyna się ruch.
+              </p>
+              <span class="stat-meta">pewność 94% · zapis audio zachowany</span>
+            </div>
+          </article>
+
+          <div class="photo-grid">
+            <figure class="photo photo-tall">
+              <img
+                src="https://images.pexels.com/photos/30932198/pexels-photo-30932198.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                alt="Kamera zewnętrzna skierowana na otwartą przestrzeń"
+              >
+            </figure>
+            <figure class="photo">
+              <img
+                src="https://images.pexels.com/photos/15004025/pexels-photo-15004025.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                alt="Sylwetki ptaków na gałęziach o świcie"
+              >
+            </figure>
+            <figure class="photo accent-panel">
+              <div>
+                <span class="mini-kicker">Live + Audio AI</span>
+                <h2>Jedna kamera, dwa strumienie wartości</h2>
+                <p>Obraz do obserwacji na żywo i dźwięk do analizy, identyfikacji i archiwizacji.</p>
+              </div>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="trust-strip">
+        <p>Stworzone do obserwacji ogrodu, karmnika, działki, lasu, pasieki i miejsc, gdzie liczy się cisza, timing i lokalne działanie.</p>
+      </section>
+
+      <section class="section" id="funkcje">
+        <div class="section-heading">
+          <p class="eyebrow">Funkcjonalność</p>
+          <h2>Produkt, który robi użyteczną robotę zamiast tylko streamować obraz.</h2>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <span class="feature-index">01</span>
+            <h3>Podgląd na żywo z kamery IP</h3>
+            <p>Wprowadzasz RTSP i od razu dostajesz live preview w przeglądarce. Bez skakania po aplikacjach i bez ręcznego składania pipeline'u.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-index">02</span>
+            <h3>Wykrywanie aktywności ptaków</h3>
+            <p>System nasłuchuje w czasie rzeczywistym i wyłapuje fragmenty, które faktycznie brzmią jak aktywność ptasia, zamiast zapisywać godziny ciszy.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-index">03</span>
+            <h3>Wzmacnianie nagrań</h3>
+            <p>Wykryte próbki audio są automatycznie podbijane, dzięki czemu łatwiej odsłuchać subtelne głosy i porównać je z innymi obserwacjami.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-index">04</span>
+            <h3>Identyfikacja gatunku offline</h3>
+            <p>BirdNET działa lokalnie, więc nie wysyłasz nagrań do zewnętrznych API. To szybsze, bardziej prywatne i stabilne w pracy terenowej.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-index">05</span>
+            <h3>Archiwum gotowe do przeglądu</h3>
+            <p>Każde trafienie ląduje w bazie i na dysku z gatunkiem, pewnością i plikiem audio. Możesz wracać do wykryć bez przekopywania surowych danych.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-index">06</span>
+            <h3>Prosty start, sensowny efekt</h3>
+            <p>Nie trzeba stroić dziesięciu parametrów. Ten produkt jest zrobiony po to, żeby zacząć obserwację szybko i zacząć zbierać wartościowe nagrania od razu.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section split-section" id="jak-dziala">
+        <div class="split-copy">
+          <p class="eyebrow">Jak działa</p>
+          <h2>Od jednego adresu RTSP do gotowego archiwum wykryć.</h2>
+          <ol class="steps">
+            <li>
+              <strong>Podłącz kamerę.</strong>
+              Wklejasz adres RTSP i uruchamiasz pipeline.
+            </li>
+            <li>
+              <strong>Obserwujesz live.</strong>
+              Strona pokazuje podgląd HLS, więc od razu widzisz, co dzieje się w kadrze.
+            </li>
+            <li>
+              <strong>System nasłuchuje tła.</strong>
+              Audio jest analizowane na bieżąco i wyłapywane są interesujące fragmenty.
+            </li>
+            <li>
+              <strong>Dostajesz gatunek i nagranie.</strong>
+              Najciekawsze próbki są wzmacniane, klasyfikowane i zapisywane do archiwum.
+            </li>
+          </ol>
+        </div>
+
+        <div class="split-visual">
+          <figure class="showcase-card">
+            <img
+              src="https://images.pexels.com/photos/1649382/pexels-photo-1649382.jpeg?auto=compress&cs=tinysrgb&w=1200"
+              alt="Kolorowy ptak siedzący na gałęzi w zielonym otoczeniu"
+            >
+            <figcaption>
+              Nie przegap krótkich wizyt. Bird Monitor zapisuje te momenty, które zwykle znikają szybciej niż zdążysz włączyć nagrywanie.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section audience-section" id="dla-kogo">
+        <div class="section-heading">
+          <p class="eyebrow">Dla kogo</p>
+          <h2>Dla ludzi, którzy chcą mieć dane z natury, a nie tylko ładny stream.</h2>
+        </div>
+
+        <div class="audience-grid">
+          <article class="audience-card">
+            <h3>Obserwatorzy ptaków</h3>
+            <p>Do długich nasłuchów przy karmnikach, w ogrodzie, na działce i w punktach obserwacyjnych.</p>
+          </article>
+          <article class="audience-card">
+            <h3>Fotografowie i twórcy przyrodniczy</h3>
+            <p>Do szybszego wyłapywania aktywnych pór dnia i miejsc, gdzie naprawdę coś się dzieje.</p>
+          </article>
+          <article class="audience-card">
+            <h3>Edukacja i projekty lokalne</h3>
+            <p>Do budowania prostych stanowisk obserwacyjnych w szkołach, ogrodach społecznych i parkach.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section cta-section" id="start">
+        <div class="cta-panel">
+          <p class="eyebrow">Zacznij teraz</p>
+          <h2>Jeśli masz kamerę IP, masz już połowę gotowego systemu obserwacji.</h2>
+          <p>
+            Bird Monitor skraca drogę od “może coś przyleciało” do “mam nagranie, gatunek i znacznik czasu”.
+            To praktyczne narzędzie do codziennej obserwacji, nie demonstracja technologii.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="mailto:public@wise.technology?subject=Bird%20Monitor%20-%20wdrozenie">Zapytaj o wdrożenie</a>
+            <a class="button button-secondary" href="#kontakt">Dane kontaktowe</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section contact-section" id="kontakt">
+        <div class="section-heading">
+          <p class="eyebrow">Kontakt</p>
+          <h2>Chcesz uruchomić Bird Monitor na swojej lokalizacji albo domenie?</h2>
+        </div>
+
+        <div class="contact-card">
+          <p>
+            Napisz bezpośrednio na
+            <a class="contact-link" href="mailto:public@wise.technology">public@wise.technology</a>.
+            Opisz krótko, czy chodzi o sam landing, wdrożenie aplikacji, czy pełną instalację z kamerą i serwerem.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Bird Monitor. Lokalny monitoring audio-wideo dla obserwacji ptaków.</p>
+      <p class="credits">
+        Zdjęcia: Pexels
+        <a href="https://www.pexels.com/photo/outdoor-security-camera-mounted-on-concrete-wall-30932198/">kamera</a>,
+        <a href="https://www.pexels.com/photo/birds-perching-on-a-tree-at-dawn-15004025/">świt</a>,
+        <a href="https://www.pexels.com/photo/bird-resting-on-tree-branch-1649382/">ptak</a>.
+      </p>
+    </footer>
+  </div>
+</body>
+</html>
