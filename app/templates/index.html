@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bird Monitor</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
+</head>
+<body>
+  <main class="layout">
+    <section class="panel">
+      <h1>Bird Monitor</h1>
+      <p class="lead">Podaj tylko RTSP kamery. Detekcja, BirdNET i archiwum działają lokalnie.</p>
+      <form id="settings-form" class="form">
+        <label>Adres RTSP kamery
+          <input name="camera_url" placeholder="rtsp://user:pass@192.168.1.20:554/stream1" required>
+        </label>
+        <button type="submit">Zapisz i uruchom</button>
+      </form>
+      <div id="status" class="status"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Podgląd na żywo</h2>
+      <video id="live-player" controls autoplay muted playsinline></video>
+      <p id="live-hint" class="muted">Strumień HLS pojawi się po nawiązaniu połączenia z kamerą.</p>
+    </section>
+
+    <section class="panel wide">
+      <h2>Archiwum nagrań</h2>
+      <div id="archive" class="archive"></div>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
